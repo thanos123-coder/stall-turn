@@ -1,0 +1,56 @@
+{
+  "stalls": [
+    {
+      "stall": "Gate",
+      "width": 240,
+      "amenities": "Shade|Display rail",
+      "premium": true
+    },
+    {
+      "stall": "Lane 2",
+      "width": 200,
+      "amenities": "Shade",
+      "premium": false
+    },
+    {
+      "stall": "Lane 3",
+      "width": 220,
+      "amenities": "",
+      "premium": false
+    }
+  ],
+  "vendors": [
+    {
+      "vendor": "Leaf",
+      "category": "Plants",
+      "width": 180,
+      "needs": "",
+      "prior": 4,
+      "fixed": ""
+    },
+    {
+      "vendor": "Grove",
+      "category": "Plants",
+      "width": 175,
+      "needs": "Shade",
+      "prior": 0,
+      "fixed": ""
+    },
+    {
+      "vendor": "Rose",
+      "category": "Plants",
+      "width": 160,
+      "needs": "Shade",
+      "prior": 1,
+      "fixed": "Lane 2"
+    },
+    {
+      "vendor": "Studio",
+      "category": "Cards",
+      "width": 250,
+      "needs": "Display rail",
+      "prior": 0,
+      "fixed": ""
+    }
+  ]
+}

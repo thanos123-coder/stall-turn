@@ -1,0 +1,19 @@
+{
+  "name": "stall-turn",
+  "version": "0.2.0",
+  "description": "Reassign market stalls after cancellations while preserving vendors’ site needs and rotating access to prominent locations.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "stall-turn": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "title": "Gate gains ten centimeters",
+  "note": "A new measurement gives Gate 250 cm, enough for Studio. Studio ties Grove on prior premium weeks and avoids a second plant stall beside Rose, so Grove waits.",
+  "input": {
+    "stalls": [
+      {
+        "stall": "Gate",
+        "width": 250,
+        "amenities": "Shade|Display rail",
+        "premium": true
+      },
+      {
+        "stall": "Lane 2",
+        "width": 200,
+        "amenities": "Shade",
+        "premium": false
+      },
+      {
+        "stall": "Lane 3",
+        "width": 220,
+        "amenities": "",
+        "premium": false
+      }
+    ],
+    "vendors": [
+      {
+        "vendor": "Leaf",
+        "category": "Plants",
+        "width": 180,
+        "needs": "",
+        "prior": 4,
+        "fixed": ""
+      },
+      {
+        "vendor": "Grove",
+        "category": "Plants",
+        "width": 175,
+        "needs": "Shade",
+        "prior": 0,
+        "fixed": ""
+      },
+      {
+        "vendor": "Rose",
+        "category": "Plants",
+        "width": 160,
+        "needs": "Shade",
+        "prior": 1,
+        "fixed": "Lane 2"
+      },
+      {
+        "vendor": "Studio",
+        "category": "Cards",
+        "width": 250,
+        "needs": "Display rail",
+        "prior": 0,
+        "fixed": ""
+      }
+    ]
+  },
+  "table": "placements",
+  "expected": [
+    {
+      "stall": "Gate",
+      "vendor": "Studio",
+      "category": "Cards",
+      "premium": true,
+      "prior": 0,
+      "fixed": false,
+      "decidedBy": "Fewer adjacent category matches",
+      "adjacentAtChoice": 0,
+      "compatibleAtChoice": 1,
+      "runnerUp": "Grove",
+      "runnerPrior": 0,
+      "runnerAdjacent": 1,
+      "runnerCompatible": 1
+    },
+    {
+      "stall": "Lane 2",
+      "vendor": "Rose",
+      "category": "Plants",
+      "premium": false,
+      "prior": 1,
+      "fixed": true,
+      "decidedBy": "Fixed assignment"
+    },
+    {
+      "stall": "Lane 3",
+      "vendor": "Leaf",
+      "category": "Plants",
+      "premium": false,
+      "prior": 4,
+      "fixed": false,
+      "decidedBy": "Only eligible vendor",
+      "adjacentAtChoice": 1,
+      "compatibleAtChoice": 1,
+      "runnerUp": "",
+      "runnerPrior": "",
+      "runnerAdjacent": "",
+      "runnerCompatible": ""
+    }
+  ]
+}

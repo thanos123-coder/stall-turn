@@ -1,0 +1,33 @@
+{
+  "name": "Stall Turn",
+  "slug": "stall-turn",
+  "job": "Reassign market stalls after cancellations while preserving vendors’ site needs and rotating access to prominent locations.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "A market manager has a vacant entrance stall and two vendors who fit. One has already spent four weeks near the entrance and the other has spent none. Prior rotation can settle the choice while preserving confirmed placements.",
+  "tables": {
+    "stalls": "Use one row per stall code in physical order along a single aisle. Enter width in whole centimeters, amenities as labels separated by | or blank and premium as a boolean.",
+    "vendors": "Use a unique vendor alias, category, width needed in centimeters, needs as required amenities separated by | or blank, prior as previous premium weeks and fixed as a confirmed stall code or blank."
+  },
+  "method": "Validate and lock confirmed placements first. Visit remaining premium stalls in aisle order, then ordinary stalls. Require sufficient width and every requested amenity. On premium stalls prefer fewer prior weeks. Break remaining ties by fewer adjacent same-category vendors, then fewer compatible open stalls, then vendor order. Count repeats again after final placement.",
+  "handoff": "Review placements with vendors and inspect unplaced for unmet needs, vacancies for free stalls and neighbors for repeated categories. Try removing a cancellation or adjusting one confirmed position with consent.",
+  "limits": "The greedy rotation can strand a vendor with unusual needs. A single aisle cannot capture opposite stalls, foot traffic or physical obstructions.",
+  "checks": "An eligible vendor with zero prior weeks wins the example tie. A missing required amenity blocks placement, and conflicting fixed bookings stop the plan.",
+  "pilot": "Replay a cancellation day and compare unplaced vendors, neighboring category repeats and prior premium weeks among those given prominent stalls.",
+  "review": {
+    "change": "Added a maximum-occupancy layout that minimizes stall moves for already placed vendors while retaining every previously placed vendor and every locked stall assignment.",
+    "guide": "Read movesSaved in moveComparison and check stableLayout for the assignments requiring the fewest map changes. Review adjacentRepeats and premiumPriorWeeks before choosing.",
+    "test": "A five-stall aisle can place all five vendors with two moves where the first full layout needs three. Vendor 0 keeps stall A.",
+    "limit": "New placements do not count as moves. The minimum-move tie-break does not optimize neighboring categories or premium rotation."
+  },
+  "upgrade": {
+    "table": "occupancyComparison",
+    "title": "Check for a fuller aisle",
+    "guide": "Compare placed vendors, adjacent repeats and previous premium weeks across the two layouts. Read occupancyLayout to identify each move and change in premium access.",
+    "example": "With a shaded entrance and one plain stall, move a flexible entrance vendor to the plain stall to fit a vendor requiring shade. A fixed entrance placement blocks the move.",
+    "change": "Added a maximum-occupancy layout that honors locked stalls and every width and amenity requirement.",
+    "limit": "The first full layout can move more vendors than necessary. Compare stableLayout before changing the map. Neither calculation optimizes premium history or neighboring categories."
+  },
+  "tip": "Read the adjacent counts at the time of the choice alongside the final neighbor list. Later placements can add a match that did not affect the original decision."
+}
